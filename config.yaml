@@ -1,0 +1,33 @@
+# Thresholds & settings for real-time cover drive analysis
+# Adjust to your video/framing if needed.
+general:
+  batter_handedness: "right"     # 'right' (default) or 'left'
+  target_width: 960              # set to null to keep original width
+  fps_cap: 30                    # output FPS cap; set to null to keep source fps
+  min_visibility: 0.5            # landmark visibility threshold
+  smoothing_alpha: 0.2           # EMA smoothing factor for live metrics (0..1)
+  write_metrics_plot: true       # export metrics_plot.png at the end
+  console_fps_log: true          # print average FPS to console
+
+metrics:
+  elbow_angle_deg_good: [100, 150]            # shoulder–elbow–wrist
+  spine_lean_deg_good: [10, 25]               # angle of hip->shoulder vs vertical
+  head_over_knee_x_norm_max: 0.06             # |x_head - x_front_knee| / frame_width
+  foot_direction_deg_good: [30, 70]           # angle of foot (ankle->toe) vs x-axis
+
+# Scoring weights (each category scored 1–10)
+scoring:
+  footwork:
+    foot_direction_weight: 0.7
+    foot_direction_stability_weight: 0.3
+  head_position:
+    head_over_knee_weight: 1.0
+  swing_control:
+    elbow_angle_goodness_weight: 0.6
+    elbow_smoothness_weight: 0.4
+  balance:
+    spine_lean_goodness_weight: 0.6
+    spine_stability_weight: 0.4
+  follow_through:
+    recovery_lean_weight: 0.5
+    recovery_head_align_weight: 0.5

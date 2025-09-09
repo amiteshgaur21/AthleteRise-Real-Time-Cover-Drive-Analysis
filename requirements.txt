@@ -1,0 +1,16 @@
+# Core
+opencv-python>=4.9.0
+mediapipe>=0.10.14
+numpy>=1.26
+
+# Downloading YouTube videos
+yt-dlp>=2024.8.6
+
+# Utilities
+tqdm>=4.66
+matplotlib>=3.8
+PyYAML>=6.0.1
+imageio>=2.34
+imageio-ffmpeg>=0.5.1
+
+
